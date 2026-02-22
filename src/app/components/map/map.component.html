@@ -1,0 +1,41 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>Chargers Ireland</h1>
+  </header>
+  
+  <main class="map-card">
+    <div #mapContainer class="map-container"></div>
+  </main>
+</div>
+
+@if (selectedChargePoint()) {
+  <div class="popup-overlay" (click)="closePopup()">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closePopup()">×</button>
+      
+      <h3>{{ selectedChargePoint()?.Address }}</h3>
+      <p class="county">{{ selectedChargePoint()?.County }}, {{ selectedChargePoint()?.Territory }}</p>
+      
+      <div class="info-section">
+        <h4>Socket Types</h4>
+        <ul class="socket-list">
+          @for (socket of getSocketInfo(selectedChargePoint()!); track socket.type) {
+            <li>
+              <img [src]="socket.icon" [alt]="socket.type" class="socket-icon">
+              <span>{{ socket.count }} socket{{ socket.count > 1 ? 's' : '' }} type {{ socket.type }}</span>
+              <span class="socket-kw">({{ socket.kw }} kW)</span>
+            </li>
+          }
+        </ul>
+      </div>
+      
+      <div class="info-section">
+        <h4>Hours</h4>
+        <p>{{ selectedChargePoint()?.['Open Hours']?.replace('24x7', '24 hours')?.replace('24 x 7', '24 hours') }}</p>
+        @if (selectedChargePoint()?.['Road / Route / Exit']) {
+          <p><strong>Location:</strong> {{ selectedChargePoint()?.['Road / Route / Exit'] }}</p>
+        }
+      </div>
+    </div>
+  </div>
+}
